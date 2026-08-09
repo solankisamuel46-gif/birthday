@@ -1,0 +1,413 @@
+```html
+<link rel="stylesheet" href="style.css">
+
+<div class="background-glow"></div>
+
+<!-- Welcome Screen -->
+<section class="welcome-screen">
+
+    <div class="card">
+
+        <span class="badge">❤️ 45th birthday celebration</span>
+
+        <h1>
+            Happy birthday
+            <br>
+            Papa ❤️
+        </h1>
+
+        <p>
+            I made something special for you.
+            This isn't just a quiz...
+            it's a little journey through our memories.
+        </p>
+
+        <button id="startBtn">
+            Start The Challenge →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Quiz Screen -->
+<section class="quiz-screen hidden">
+
+    <div class="quiz-card">
+
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <p id="questionCount">
+            Question 1 of 10
+        </p>
+
+        <h2 id="questionText">
+            Question goes here
+        </h2>
+
+        <div class="answers">
+
+            <button class="answer-btn"></button>
+            <button class="answer-btn"></button>
+            <button class="answer-btn"></button>
+
+            <button class="answer-btn"></button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Family Mystery Game -->
+<section class="mystery-screen hidden">
+
+    <div class="mystery-card">
+
+        <div class="mystery-header2">
+            <span>🕵️ FAMILY MYSTERY</span>
+            <span id="clueCounter">Clues: 0/4</span>
+        </div>
+
+        <h1>🔍 Papa's Birthday Mystery</h1>
+
+        <p id="mysteryText">
+            Ghar mein kuch mysterious chhupa hua hai...
+            4 clues find karo aur mystery solve karo!
+        </p>
+
+        <div class="house">
+
+            <div class="room room1">
+                🛋️
+                <button class="clue" data-clue="1">🔎</button>
+            </div>
+
+            <div class="room room2">
+                📺
+                <button class="clue" data-clue="2">🔎</button>
+            </div>
+
+            <div class="room room3">
+                🍽️
+                <button class="clue" data-clue="3">🔎</button>
+            </div>
+
+            <div class="room room4">
+                🎁
+                <button class="clue" data-clue="4">🔎</button>
+            </div>
+
+        </div>
+
+        <div id="clueMessage" class="clue-message">
+            🔎 Kisi object ko investigate karo!
+        </div>
+
+        <button id="mysteryFinish" class="hidden">
+            🔐 Mystery Solve Karo →
+        </button>
+
+    </div>
+
+</section>
+<!-- FINAL MEMORY HEIST GAME -->
+<section class="house-game hidden" id="houseGame">
+
+    <div class="heist-top">
+
+        <div>
+            🕵️ <b>MEMORY HEIST</b>
+        </div>
+
+        <div id="heistProgress">
+            🔑 0/4
+        </div>
+
+    </div>
+
+
+    <div class="heist-message" id="gameMessage">
+        🧠 Q1–Q10 ke mystery game ke clues yaad hain?
+        Ghar explore karo aur secret code collect karo!
+    </div>
+
+
+    <!-- GAME WORLD -->
+    <div class="heist-world" id="heistWorld">
+
+        <!-- LIVING ROOM -->
+        <div class="heist-room living">
+
+            <div class="room-name">
+                🛋️ LIVING ROOM
+            </div>
+
+            <div class="furniture sofa-f">
+                🛋️
+            </div>
+
+            <div class="furniture tv-f">
+                📺
+            </div>
+
+            <div class="search-spot"
+                 data-location="sofa">
+                🔎
+            </div>
+
+        </div>
+
+
+        <!-- DINING ROOM -->
+        <div class="heist-room dining">
+
+            <div class="room-name">
+                🍽️ DINING ROOM
+            </div>
+
+            <div class="furniture table-f">
+                🍽️
+            </div>
+
+            <div class="search-spot"
+                 data-location="table">
+                🔎
+            </div>
+
+        </div>
+
+
+        <!-- GIFT ROOM -->
+        <div class="heist-room gift-room-f">
+
+            <div class="room-name">
+                🎁 GIFT ROOM
+            </div>
+
+            <div class="furniture gift-f">
+                🎁
+            </div>
+
+            <div class="search-spot"
+                 data-location="gift">
+                🔎
+            </div>
+
+        </div>
+
+
+        <!-- TV AREA -->
+        <div class="heist-room tv-room">
+
+            <div class="room-name">
+                📺 TV ROOM
+            </div>
+
+            <div class="furniture tv-big">
+                📺
+            </div>
+
+            <div class="search-spot"
+                 data-location="tv">
+                🔎
+            </div>
+
+        </div>
+
+
+        <!-- PLAYER -->
+        <div id="player">
+            🧍
+        </div>
+
+
+     
+
+    </div>
+
+
+    <!-- MOBILE CONTROLS -->
+
+    <div class="mobile-controls">
+
+        <button class="move-btn" data-move="up">
+            ⬆️
+        </button>
+
+        <div>
+
+            <button class="move-btn" data-move="left">
+                ⬅️
+            </button>
+
+            <button class="move-btn" data-move="down">
+                ⬇️
+            </button>
+
+            <button class="move-btn" data-move="right">
+                ➡️
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CODE INVENTORY -->
+
+    <div class="code-inventory">
+
+        <div>
+            🔐 SECRET CODE
+        </div>
+
+        <div id="codeDisplay">
+            _ _ _ _
+        </div>
+
+    </div>
+
+
+    <!-- MEMORY PUZZLE -->
+
+    <div class="heist-puzzle hidden" id="heistPuzzle">
+
+        <h2>🧠 Memory Check</h2>
+
+        <p id="puzzleQuestion">
+            Ye clue pehle game mein kahan mila tha?
+        </p>
+
+        <div class="puzzle-options">
+
+            <button data-answer="sofa">
+                🛋️ Sofa
+            </button>
+
+            <button data-answer="tv">
+                📺 TV
+            </button>
+
+            <button data-answer="table">
+                🍽️ Dining Table
+            </button>
+
+            <button data-answer="gift">
+                🎁 Gift
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL LOCK -->
+
+    <div class="code-lock hidden" id="codeLock">
+
+        <h2>🔐 SECRET VAULT</h2>
+
+        <p>
+            Jo 4 digits tumne collect kiye,
+            wahi secret code hai.
+        </p>
+
+        <div id="enteredCode">
+            _ _ _ _
+        </div>
+
+        <div class="number-pad">
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+
+            <button data-number="0">0</button>
+
+        </div>
+
+        <button id="unlockVault">
+            🔓 UNLOCK
+        </button>
+
+    </div>
+
+
+    <!-- SECRET ROOM -->
+
+    <div class="final-door hidden" id="finalDoor">
+
+        <div class="final-door-icon">
+            🎉
+        </div>
+
+        <h1>VAULT UNLOCKED!</h1>
+
+        <p>
+            Papa ke birthday ka final surprise tumne find kar liya ❤️
+        </p>
+
+        <button id="enterSecretRoom">
+            🎂 ENTER SECRET ROOM
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Final Surprise -->
+<section class="surprise-screen hidden">
+
+    <div class="card">
+
+        <h1>🏆 Best Papa Award 🏆</h1>
+
+        <p class="message">
+
+            Papa,
+
+            <br><br>
+
+            ye quize se zyada khush sabko hasane ki ek koshish thi.
+
+            <br><br>
+
+            It was a small way to say thank you.
+
+            <br><br>
+
+            chota sa tareeka sabko aur aapko khush krne ka,
+
+            zyada badi koshish nahi bs chota sa surprise.
+
+            <br><br>
+
+            You'll always be the Best Papa in the World ❤️
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+<script src="script.js"></script>
+```
