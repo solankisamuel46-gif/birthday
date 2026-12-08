@@ -1,413 +1,362 @@
-```html
-<link rel="stylesheet" href="style.css">
-
-<div class="background-glow"></div>
-
-<!-- Welcome Screen -->
-<section class="welcome-screen">
-
-    <div class="card">
-
-        <span class="badge">❤️ 45th birthday celebration</span>
-
-        <h1>
-            Happy birthday
-            <br>
-            Papa ❤️
-        </h1>
-
-        <p>
-            I made something special for you.
-            This isn't just a quiz...
-            it's a little journey through our memories.
-        </p>
-
-        <button id="startBtn">
-            Start The Challenge →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- Quiz Screen -->
-<section class="quiz-screen hidden">
-
-    <div class="quiz-card">
-
-        <div class="progress-container">
-            <div class="progress-bar"></div>
-        </div>
-
-        <p id="questionCount">
-            Question 1 of 10
-        </p>
-
-        <h2 id="questionText">
-            Question goes here
-        </h2>
-
-        <div class="answers">
-
-            <button class="answer-btn"></button>
-            <button class="answer-btn"></button>
-            <button class="answer-btn"></button>
-
-            <button class="answer-btn"></button>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Family Mystery Game -->
-<section class="mystery-screen hidden">
-
-    <div class="mystery-card">
-
-        <div class="mystery-header2">
-            <span>🕵️ FAMILY MYSTERY</span>
-            <span id="clueCounter">Clues: 0/4</span>
-        </div>
-
-        <h1>🔍 Papa's Birthday Mystery</h1>
-
-        <p id="mysteryText">
-            Ghar mein kuch mysterious chhupa hua hai...
-            4 clues find karo aur mystery solve karo!
-        </p>
-
-        <div class="house">
-
-            <div class="room room1">
-                🛋️
-                <button class="clue" data-clue="1">🔎</button>
-            </div>
-
-            <div class="room room2">
-                📺
-                <button class="clue" data-clue="2">🔎</button>
-            </div>
-
-            <div class="room room3">
-                🍽️
-                <button class="clue" data-clue="3">🔎</button>
-            </div>
-
-            <div class="room room4">
-                🎁
-                <button class="clue" data-clue="4">🔎</button>
-            </div>
-
-        </div>
-
-        <div id="clueMessage" class="clue-message">
-            🔎 Kisi object ko investigate karo!
-        </div>
-
-        <button id="mysteryFinish" class="hidden">
-            🔐 Mystery Solve Karo →
-        </button>
-
-    </div>
-
-</section>
-<!-- FINAL MEMORY HEIST GAME -->
-<section class="house-game hidden" id="houseGame">
-
-    <div class="heist-top">
-
-        <div>
-            🕵️ <b>MEMORY HEIST</b>
-        </div>
-
-        <div id="heistProgress">
-            🔑 0/4
-        </div>
-
-    </div>
-
-
-    <div class="heist-message" id="gameMessage">
-        🧠 Q1–Q10 ke mystery game ke clues yaad hain?
-        Ghar explore karo aur secret code collect karo!
-    </div>
-
-
-    <!-- GAME WORLD -->
-    <div class="heist-world" id="heistWorld">
-
-        <!-- LIVING ROOM -->
-        <div class="heist-room living">
-
-            <div class="room-name">
-                🛋️ LIVING ROOM
-            </div>
-
-            <div class="furniture sofa-f">
-                🛋️
-            </div>
-
-            <div class="furniture tv-f">
-                📺
-            </div>
-
-            <div class="search-spot"
-                 data-location="sofa">
-                🔎
-            </div>
-
-        </div>
-
-
-        <!-- DINING ROOM -->
-        <div class="heist-room dining">
-
-            <div class="room-name">
-                🍽️ DINING ROOM
-            </div>
-
-            <div class="furniture table-f">
-                🍽️
-            </div>
-
-            <div class="search-spot"
-                 data-location="table">
-                🔎
-            </div>
-
-        </div>
-
-
-        <!-- GIFT ROOM -->
-        <div class="heist-room gift-room-f">
-
-            <div class="room-name">
-                🎁 GIFT ROOM
-            </div>
-
-            <div class="furniture gift-f">
-                🎁
-            </div>
-
-            <div class="search-spot"
-                 data-location="gift">
-                🔎
-            </div>
-
-        </div>
-
-
-        <!-- TV AREA -->
-        <div class="heist-room tv-room">
-
-            <div class="room-name">
-                📺 TV ROOM
-            </div>
-
-            <div class="furniture tv-big">
-                📺
-            </div>
-
-            <div class="search-spot"
-                 data-location="tv">
-                🔎
-            </div>
-
-        </div>
-
-
-        <!-- PLAYER -->
-        <div id="player">
-            🧍
-        </div>
-
-
-     
-
-    </div>
-
-
-    <!-- MOBILE CONTROLS -->
-
-    <div class="mobile-controls">
-
-        <button class="move-btn" data-move="up">
-            ⬆️
-        </button>
-
-        <div>
-
-            <button class="move-btn" data-move="left">
-                ⬅️
-            </button>
-
-            <button class="move-btn" data-move="down">
-                ⬇️
-            </button>
-
-            <button class="move-btn" data-move="right">
-                ➡️
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- CODE INVENTORY -->
-
-    <div class="code-inventory">
-
-        <div>
-            🔐 SECRET CODE
-        </div>
-
-        <div id="codeDisplay">
-            _ _ _ _
-        </div>
-
-    </div>
-
-
-    <!-- MEMORY PUZZLE -->
-
-    <div class="heist-puzzle hidden" id="heistPuzzle">
-
-        <h2>🧠 Memory Check</h2>
-
-        <p id="puzzleQuestion">
-            Ye clue pehle game mein kahan mila tha?
-        </p>
-
-        <div class="puzzle-options">
-
-            <button data-answer="sofa">
-                🛋️ Sofa
-            </button>
-
-            <button data-answer="tv">
-                📺 TV
-            </button>
-
-            <button data-answer="table">
-                🍽️ Dining Table
-            </button>
-
-            <button data-answer="gift">
-                🎁 Gift
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- FINAL LOCK -->
-
-    <div class="code-lock hidden" id="codeLock">
-
-        <h2>🔐 SECRET VAULT</h2>
-
-        <p>
-            Jo 4 digits tumne collect kiye,
-            wahi secret code hai.
-        </p>
-
-        <div id="enteredCode">
-            _ _ _ _
-        </div>
-
-        <div class="number-pad">
-
-            <button data-number="1">1</button>
-            <button data-number="2">2</button>
-            <button data-number="3">3</button>
-
-            <button data-number="4">4</button>
-            <button data-number="5">5</button>
-            <button data-number="6">6</button>
-
-            <button data-number="7">7</button>
-            <button data-number="8">8</button>
-            <button data-number="9">9</button>
-
-            <button data-number="0">0</button>
-
-        </div>
-
-        <button id="unlockVault">
-            🔓 UNLOCK
-        </button>
-
-    </div>
-
-
-    <!-- SECRET ROOM -->
-
-    <div class="final-door hidden" id="finalDoor">
-
-        <div class="final-door-icon">
-            🎉
-        </div>
-
-        <h1>VAULT UNLOCKED!</h1>
-
-        <p>
-            Papa ke birthday ka final surprise tumne find kar liya ❤️
-        </p>
-
-        <button id="enterSecretRoom">
-            🎂 ENTER SECRET ROOM
-        </button>
-
-    </div>
-
-</section>
-
-
-
-
-<!-- Final Surprise -->
-<section class="surprise-screen hidden">
-
-    <div class="card">
-
-        <h1>🏆 Best Papa Award 🏆</h1>
-
-        <p class="message">
-
-            Papa,
-
-            <br><br>
-
-            ye quize se zyada khush sabko hasane ki ek koshish thi.
-
-            <br><br>
-
-            It was a small way to say thank you.
-
-            <br><br>
-
-            chota sa tareeka sabko aur aapko khush krne ka,
-
-            zyada badi koshish nahi bs chota sa surprise.
-
-            <br><br>
-
-            You'll always be the Best Papa in the World ❤️
-
-        </p>
-
-    </div>
-
-</section>
-
-
-
-
-<script src="script.js"></script>
-```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You - Particle Art</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #050508;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      display: block;
+    }
+    #music-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: rgba(255, 42, 85, 0.2);
+      border: 1.5px solid #ff2a55;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 15px rgba(255, 42, 85, 0.4);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    #music-btn:hover {
+      background: rgba(255, 42, 85, 0.5);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <button id="music-btn">🎵 Play "Love You" Song</button>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initTextParticles();
+    });
+
+    // --- 1. TEXT PARTICLE / POINT-LINES EFFECT ("I LOVE YOU") ---
+    let textParticles = [];
+    const mouse = { x: null, y: null, radius: 100 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+    });
+
+    class TextParticle {
+      constructor(x, y, color) {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.baseX = x;
+        this.baseY = y;
+        this.size = Math.random() * 2 + 1.2;
+        this.color = color;
+        this.density = Math.random() * 30 + 5;
+        this.vx = 0;
+        this.vy = 0;
+      }
+
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      update() {
+        // Subtle floating jitter like point-line sketches
+        const time = Date.now() * 0.002;
+        const offsetX = Math.sin(time + this.density) * 1.5;
+        const offsetY = Math.cos(time + this.density) * 1.5;
+
+        let targetX = this.baseX + offsetX;
+        let targetY = this.baseY + offsetY;
+
+        // Mouse repulsion interaction
+        if (mouse.x != null && mouse.y != null) {
+          let dx = mouse.x - this.x;
+          let dy = mouse.y - this.y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < mouse.radius) {
+            let force = (mouse.radius - distance) / mouse.radius;
+            let dirX = (dx / distance) * force * this.density * 0.6;
+            let dirY = (dy / distance) * force * this.density * 0.6;
+            this.x -= dirX;
+            this.y -= dirY;
+            return;
+          }
+        }
+
+        // Smooth return to target position
+        this.x += (targetX - this.x) * 0.08;
+        this.y += (targetY - this.y) * 0.08;
+      }
+    }
+
+    function initTextParticles() {
+      textParticles = [];
+      const offCanvas = document.createElement('canvas');
+      const offCtx = offCanvas.getContext('2d');
+      offCanvas.width = width;
+      offCanvas.height = height;
+
+      const fontSize = Math.min(width * 0.14, 130);
+      offCtx.fillStyle = 'white';
+      offCtx.font = `900 ${fontSize}px "Arial Black", Impact, sans-serif`;
+      offCtx.textAlign = 'center';
+      offCtx.textBaseline = 'middle';
+      offCtx.fillText('I LOVE YOU', width / 2, height / 2);
+
+      const imageData = offCtx.getImageData(0, 0, width, height).data;
+      const gap = width < 600 ? 5 : 7;
+
+      const colors = ['#ff1e56', '#ff4d6d', '#ff758f', '#ffffff', '#ff0a54'];
+
+      for (let y = 0; y < height; y += gap) {
+        for (let x = 0; x < width; x += gap) {
+          const index = (y * width + x) * 4;
+          const alpha = imageData[index + 3];
+          if (alpha > 128) {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            textParticles.push(new TextParticle(x, y, color));
+          }
+        }
+      }
+    }
+
+    function connectParticles() {
+      const maxDist = width < 600 ? 14 : 18;
+      for (let a = 0; a < textParticles.length; a++) {
+        for (let b = a + 1; b < textParticles.length; b++) {
+          let dx = textParticles[a].x - textParticles[b].x;
+          let dy = textParticles[a].y - textParticles[b].y;
+          let dist = dx * dx + dy * dy;
+          if (dist < maxDist * maxDist) {
+            ctx.strokeStyle = 'rgba(255, 42, 85, 0.35)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(textParticles[a].x, textParticles[a].y);
+            ctx.lineTo(textParticles[b].x, textParticles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // --- 2. FALLING HEARTS & SPARKLES IN BACKGROUND ---
+    const fallingHearts = [];
+    const sparkles = [];
+
+    class FallingHeart {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -30;
+        this.size = Math.random() * 14 + 8;
+        this.speedY = Math.random() * 1.5 + 0.8;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.opacity = Math.random() * 0.6 + 0.3;
+        this.swing = Math.random() * Math.PI * 2;
+        this.color = Math.random() > 0.3 ? '#ff2a55' : '#ff8fa3';
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+
+        const s = this.size / 15;
+        ctx.scale(s, s);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-10, -10, -20, 5, 0, 20);
+        ctx.bezierCurveTo(20, 5, 10, -10, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      update() {
+        this.swing += 0.03;
+        this.y += this.speedY;
+        this.x += Math.sin(this.swing) * 0.8 + this.speedX;
+        if (this.y > height + 30) {
+          this.reset();
+        }
+      }
+    }
+
+    class Sparkle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -10;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedY = Math.random() * 1.2 + 0.4;
+        this.alpha = Math.random();
+        this.fadeSpeed = Math.random() * 0.03 + 0.01;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.abs(Math.sin(this.alpha));
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ffd1dc';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.alpha += this.fadeSpeed;
+        if (this.y > height + 10) {
+          this.reset();
+        }
+      }
+    }
+
+    for (let i = 0; i < 35; i++) fallingHearts.push(new FallingHeart());
+    for (let i = 0; i < 80; i++) sparkles.push(new Sparkle());
+
+    initTextParticles();
+
+    function animate() {
+      ctx.fillStyle = 'rgba(5, 5, 8, 0.25)'; // Trail effect
+      ctx.fillRect(0, 0, width, height);
+
+      // Update & draw sparkles
+      sparkles.forEach((s) => {
+        s.update();
+        s.draw();
+      });
+
+      // Update & draw falling hearts
+      fallingHearts.forEach((h) => {
+        h.update();
+        h.draw();
+      });
+
+      // Update & draw "I LOVE YOU" point-lines
+      connectParticles();
+      textParticles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // --- 3. "LOVE YOU, LOVE YOU" MELODY & VOICE SYNTH ---
+    let isPlaying = false;
+    let songInterval = null;
+    const musicBtn = document.getElementById('music-btn');
+
+    function speakLoveYou() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance('Love you... love you...');
+        utter.pitch = 1.25;
+        utter.rate = 0.85;
+        utter.volume = 0.9;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function playRomanticChords() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioCtx();
+
+      // Sweet romantic arpeggio notes ("Love you, love you" rhythm)
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+      let step = 0;
+
+      const playStep = () => {
+        if (!isPlaying) {
+          audioCtx.close();
+          return;
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.6);
+
+        if (step % 8 === 0) {
+          speakLoveYou();
+        }
+        step++;
+      };
+
+      playStep();
+      songInterval = setInterval(playStep, 500);
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        isPlaying = true;
+        musicBtn.textContent = '⏸ Pause Song';
+        playRomanticChords();
+      } else {
+        isPlaying = false;
+        musicBtn.textContent = '🎵 Play "Love You" Song';
+        clearInterval(songInterval);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    });
+  </script>
+</body>
+</html>
